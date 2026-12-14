@@ -16,9 +16,11 @@ Updates with `brew upgrade --cask solomd` once installed.
 |---|---|
 | `solomd` | The desktop app (universal macOS dmg, notarized). Includes the bundled `solomd-mcp` server inside `SoloMD.app/Contents/Resources/`. |
 
-## Why a tap and not the official homebrew-cask?
+## How updates work
 
-The tap is the fast lane for new versions — every SoloMD release lands here within minutes. Submission to the official `Homebrew/homebrew-cask` tracks behind by a few days while their maintainers review. If you prefer the official channel, watch [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask).
+When Homebrew loads the cask, it checks [SoloMD's latest stable release](https://github.com/zhitongblog/solomd/releases/latest) for the universal macOS DMG. Homebrew compares the release version with the installed version and verifies the download against GitHub's SHA-256 digest.
+
+The cask caches release metadata in `~/Library/Caches/homebrew-solomd/latest.json` for five minutes. If GitHub is unavailable or the release lacks a matching DMG or checksum, the cask warns and uses the last valid response. It rejects versions older than the installed one. Without usable cached data, the lookup must succeed before Homebrew can resolve the cask.
 
 ## Other platforms
 
